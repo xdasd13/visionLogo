@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Visión por Computadora | VisionLigo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="main-container">
+        <nav class="navbar">
+          <a class="navbar-brand" href="index.html">VisionLigo</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="main-container">
+        <div class="back-button">
+          <a href="index.html" class="btn-outline-custom">← Volver al Inicio</a>
+        </div>
+        <h1 class="page-title">Visión por Computadora</h1>
+        <p class="page-subtitle">Analiza imágenes con inteligencia artificial avanzada</p>
+      </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="content-section">
+      <div class="main-container">
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <div class="feature-box">
+              <h3>Extracción de Texto (OCR)</h3>
+              <p>Sube una imagen para extraer el texto que contiene usando Azure Computer Vision.</p>
+              
+              <div class="mb-4">
+                <label for="imageUpload" class="form-label fw-semibold">Seleccionar Imagen</label>
+                <input class="form-control" type="file" id="imageUpload" accept="image/*">
+              </div>
+              
+              <div id="imagePreview" class="mb-4" style="display: none;">
+                <h5>Vista Previa:</h5>
+                <img id="previewImg" src="" alt="Vista previa" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow); max-height: 400px;">
+              </div>
+              
+              <div class="d-flex gap-2 mb-4">
+                <button class="btn-primary-custom" onclick="analizarImagen()">Analizar Texto</button>
+                <button class="btn-outline-custom" onclick="limpiarResultados()">Limpiar</button>
+              </div>
+              
+              <div class="mb-4">
+                <label for="resultado" class="form-label fw-semibold">Texto Detectado:</label>
+                <textarea class="form-control" id="resultado" rows="10" readonly placeholder="El texto extraído aparecerá aquí..."></textarea>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-lg-4">
+            <div class="feature-box">
+              <h4>Capacidades OCR</h4>
+              <ul class="list-unstyled">
+                <li class="mb-2">• Extracción de texto impreso</li>
+                <li class="mb-2">• Reconocimiento en español</li>
+                <li class="mb-2">• Detección de orientación</li>
+                <li class="mb-2">• Múltiples regiones de texto</li>
+                <li class="mb-2">• Preservación de estructura</li>
+                <li class="mb-2">• Alta precisión</li>
+              </ul>
+            </div>
+            
+            <div class="feature-box">
+              <h4>Formatos Soportados</h4>
+              <p class="mb-2"><strong>Imágenes:</strong></p>
+              <ul class="list-unstyled">
+                <li>• JPEG, PNG, BMP</li>
+                <li>• GIF, TIFF, WEBP</li>
+                <li>• Tamaño máximo: 4MB</li>
+                <li>• Resolución: hasta 10,000px</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="js/config.js"></script>
+    <script src="js/compuVision.js"></script>
+    <script>
+      // Mostrar vista previa cuando se selecciona una imagen
+      document.getElementById('imageUpload').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function(event) {
+            document.getElementById('previewImg').src = event.target.result;
+            document.getElementById('imagePreview').style.display = 'block';
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+      
+      function limpiarResultados() {
+        document.getElementById('imageUpload').value = '';
+        document.getElementById('resultado').value = '';
+        document.getElementById('imagePreview').style.display = 'none';
+      }
+    </script>
+  </body>
+</html>
